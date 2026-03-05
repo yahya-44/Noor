@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عيد ميلاد سعيد نور</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: radial-gradient(circle, #2c3e50, #000000);
+            color: white;
+            font-family: 'Tajawal', sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            z-index: 10;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            max-width: 90%;
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        h1 {
+            font-size: 3rem;
+            color: #f1c40f;
+            text-shadow: 0 0 10px #f1c40f;
+            margin-bottom: 10px;
+        }
+
+        .date {
+            font-size: 1.2rem;
+            color: #bdc3c7;
+            margin-bottom: 20px;
+        }
+
+        .message {
+            font-size: 1.5rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .highlight {
+            color: #e74c3c;
+            font-weight: bold;
+            display: block;
+            margin-top: 15px;
+            font-size: 1.8rem;
+            animation: pulse 1.5s infinite;
+        }
+
+        button {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+        }
+
+        button:hover {
+            transform: scale(1.1);
+            background: #c0392b;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .balloons {
+            position: absolute;
+            bottom: -100px;
+            font-size: 2rem;
+            animation: float up 4s infinite linear;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>كل عام وأنت بخير يا "نور" 🎂</h1>
+        <div class="date">مولد السند: 5 / 3 / 2002</div>
+        
+        <div class="message">
+            اليوم ليس مجرد يوم ميلاد عادي، بل هو ذكرى ميلاد الروح الطيبة والقلب النقي. <br>
+            نور، نتمنى لك سنة مليئة بالنجاح والسعادة وتحقيق كل الأحلام المؤجلة.
+            
+            <span class="highlight">وأجمل أمنية لهذا العام: <br> أن يجمعك الله بالحلال بمن يحبها قلبك وتكون من نصيبك! 💍❤️</span>
+        </div>
+
+        <button onclick="celebrate()">إضغط للاحتفال 🎉</button>
+    </div>
+
+    <script>
+        // تشغيل القصاصات فور تحميل الصفحة
+        window.onload = function() {
+            celebrate();
+        };
+
+        function celebrate() {
+            var duration = 5 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+            function randomInRange(min, max) {
+                return Math.random() * (max - min) + min;
+            }
+
+            var interval = setInterval(function() {
+                var timeLeft = animationEnd - Date.now();
+
+                if (timeLeft <= 0) {
+                    return clearInterval(interval);
+                }
+
+                var particleCount = 50 * (timeLeft / duration);
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+            }, 250);
+        }
+    </script>
+</body>
+</html>
